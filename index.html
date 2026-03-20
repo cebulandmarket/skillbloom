@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillBloom — Discover What You're Made For</title>
+  <meta name="description" content="You have a talent you don't even know about yet. Take the free quiz and find out.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Nunito',sans-serif;background:#FFF9F5;color:#2D2A3E;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+
+    nav{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto}
+    .logo{font-size:20px;font-weight:900;color:#6C5CE7}.logo span{color:#F59E0B}
+    nav a.nav-cta{font-size:13px;font-weight:700;color:#6C5CE7;background:#EDE9FE;padding:10px 20px;border-radius:50px}
+
+    .hero{text-align:center;padding:60px 24px 40px;position:relative;overflow:hidden}
+    .hero-emoji{font-size:64px;margin-bottom:16px;animation:wave 2s ease-in-out infinite}
+    @keyframes wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(15deg)}75%{transform:rotate(-10deg)}}
+    .hero h1{font-size:clamp(28px,7vw,46px);font-weight:900;line-height:1.2;max-width:600px;margin:0 auto}
+    .hero h1 .pop{color:#6C5CE7}.hero h1 .warm{color:#F59E0B}
+    .hero-p{font-size:17px;color:#7C7891;max-width:500px;margin:16px auto 0;line-height:1.7}
+    .hero-p b{color:#2D2A3E}
+
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:16px 36px;border-radius:50px;font-size:17px;font-weight:800;border:none;cursor:pointer;transition:all 0.2s}
+    .btn-primary{background:#6C5CE7;color:white;box-shadow:0 6px 24px rgba(108,92,231,0.3);margin-top:28px}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(108,92,231,0.35)}
+    .btn-warm{background:#F59E0B;color:white;box-shadow:0 6px 24px rgba(245,158,11,0.3);margin-top:28px}
+    .hero-note{font-size:13px;color:#B8B3C8;margin-top:14px}
+    .hero-faces{display:flex;justify-content:center;margin-top:24px}
+    .hero-face{width:36px;height:36px;border-radius:50%;border:3px solid #FFF9F5;margin-left:-10px;font-size:20px;display:flex;align-items:center;justify-content:center}
+
+    .section{padding:60px 24px;max-width:800px;margin:0 auto}
+    .section-warm{background:#FFF3E8;border-radius:32px;margin:20px auto;max-width:860px}
+    .section-purple{background:#F0EDFF;border-radius:32px;margin:20px auto;max-width:860px}
+    .section-green{background:#ECFDF5;border-radius:32px;margin:20px auto;max-width:860px}
+    .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:white;background:#6C5CE7;padding:6px 14px;border-radius:50px;margin-bottom:16px}
+    .tag-warm{background:#F59E0B}.tag-green{background:#059669}
+    .section h2{font-size:clamp(24px,5vw,36px);font-weight:900;line-height:1.25;margin-bottom:12px}
+    .section h2 .pop{color:#6C5CE7}.section h2 .warm{color:#F59E0B}.section h2 .green{color:#059669}
+    .section>p{color:#7C7891;font-size:15px;line-height:1.7;max-width:560px;margin-bottom:36px}
+
+    .stories{display:grid;gap:16px}
+    .story{background:white;border-radius:20px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+    .story-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+    .story-name{font-size:14px;font-weight:800}.story-role{font-size:12px;color:#B8B3C8}
+    .story p{font-size:15px;color:#5A5670;line-height:1.7}
+    .story .hl{background:#FEF3C7;padding:2px 6px;border-radius:4px;font-weight:700;color:#92400E}
+
+    .steps{display:grid;gap:16px}
+    .step{background:white;border-radius:20px;padding:24px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+    .step-icon{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+    .step h3{font-size:16px;font-weight:800;margin-bottom:4px}
+    .step p{font-size:14px;color:#7C7891;line-height:1.6}
+
+    .who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .who-card{background:white;border-radius:18px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,0.04);text-align:center}
+    .who-emoji{font-size:36px;margin-bottom:8px}
+    .who-card h3{font-size:14px;font-weight:800;margin-bottom:6px}
+    .who-card p{font-size:13px;color:#9C96B0;line-height:1.5}
+
+    /* Quiz */
+    .quiz-wrap{background:white;border-radius:28px;padding:40px 24px;max-width:560px;margin:0 auto;box-shadow:0 4px 24px rgba(108,92,231,0.08)}
+    .quiz-wrap h2{text-align:center;font-size:22px;margin-bottom:6px}
+    .quiz-wrap>p{text-align:center;color:#9C96B0;font-size:14px;margin-bottom:24px}
+    .q-progress{display:flex;gap:4px;justify-content:center;margin-bottom:20px}
+    .q-dot{height:6px;border-radius:3px;transition:all 0.3s}
+    .q-dot.done{background:#6C5CE7}.q-dot.now{background:#F59E0B}.q-dot.todo{background:#E8E5F0}
+    .q-label{font-size:12px;color:#B8B3C8;text-align:center;margin-bottom:8px;font-weight:600}
+    .q-text{font-size:18px;font-weight:800;text-align:center;margin-bottom:20px;line-height:1.4;min-height:50px}
+    .q-opts{display:grid;gap:10px}
+    .q-opt{padding:16px 18px;background:#F8F6FF;border:2px solid #EDE9FE;border-radius:16px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:left;display:flex;align-items:center;gap:12px}
+    .q-opt:hover{border-color:#6C5CE7;background:#F0EDFF}
+    .q-opt.picked{border-color:#6C5CE7;background:#EDE9FE;color:#6C5CE7}
+    .q-opt .emoji{font-size:22px;flex-shrink:0}
+    .q-back{font-size:13px;color:#B8B3C8;margin-top:16px;cursor:pointer;border:none;background:none;display:block;margin-left:auto;margin-right:auto;font-weight:600}
+    .q-back:hover{color:#6C5CE7}
+
+    /* Result */
+    .result{display:none;text-align:center}
+    .result.show{display:block;animation:pop 0.5s ease-out}
+    @keyframes pop{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+    .result-badge{display:inline-flex;align-items:center;gap:8px;background:#FEF3C7;padding:8px 20px;border-radius:50px;font-size:13px;font-weight:800;color:#92400E;margin-bottom:16px}
+    .result-icon{font-size:52px;margin-bottom:8px}
+    .r-label{font-size:12px;color:#B8B3C8;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+    .result-skill{font-size:26px;font-weight:900;color:#6C5CE7;margin:6px 0 16px}
+
+    /* Personality breakdown */
+    .personality{background:#F8F6FF;border-radius:20px;padding:24px;margin:0 auto 24px;max-width:420px;text-align:left}
+    .personality h4{font-size:14px;font-weight:800;margin-bottom:12px;text-align:center;color:#5A5670}
+    .trait{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .trait-name{font-size:13px;font-weight:700;width:100px;flex-shrink:0;color:#5A5670}
+    .trait-bar{flex:1;height:10px;background:#EDE9FE;border-radius:5px;overflow:hidden}
+    .trait-fill{height:100%;border-radius:5px;transition:width 1s ease-out}
+    .trait-pct{font-size:12px;font-weight:800;width:36px;text-align:right;color:#6C5CE7}
+
+    .result-msg{font-size:15px;color:#5A5670;line-height:1.7;max-width:440px;margin:0 auto 20px}
+    .result-quote{font-style:italic;font-size:14px;color:#92400E;max-width:400px;margin:0 auto 24px;line-height:1.6;background:#FEF3C7;padding:16px;border-radius:16px;border-left:4px solid #F59E0B;text-align:left}
+
+    /* Multiple paths */
+    .paths{display:grid;gap:12px;max-width:440px;margin:0 auto 24px;text-align:left}
+    .path{background:#F8F6FF;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+    .path-icon{font-size:28px;flex-shrink:0}
+    .path h4{font-size:14px;font-weight:800;margin-bottom:3px;color:#2D2A3E}
+    .path p{font-size:13px;color:#7C7891;line-height:1.5}
+    .path .earn{font-size:12px;font-weight:800;color:#059669;margin-top:4px}
+
+    .result-steps{list-style:none;text-align:left;max-width:420px;margin:0 auto 28px}
+    .result-steps li{padding:12px 0;border-bottom:1px solid #F0EDFF;font-size:14px;color:#5A5670;display:flex;gap:10px;align-items:flex-start}
+    .result-steps li .num{width:24px;height:24px;border-radius:50%;background:#EDE9FE;color:#6C5CE7;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+    .share-box{background:#F0EDFF;border-radius:16px;padding:20px;max-width:420px;margin:0 auto 24px}
+    .share-box p{font-size:13px;color:#5A5670;margin-bottom:12px}
+    .share-btns{display:flex;gap:8px;justify-content:center}
+    .share-btn{padding:10px 20px;border-radius:12px;font-size:13px;font-weight:700;border:none;cursor:pointer;color:white}
+
+    .retake{font-size:14px;color:#6C5CE7;cursor:pointer;border:none;background:none;font-weight:700;margin-top:16px}
+
+    .bottom{text-align:center;padding:60px 24px 40px}
+    .bottom h2{font-size:clamp(22px,5vw,32px);font-weight:900;margin-bottom:12px;line-height:1.3}
+    .bottom p{color:#7C7891;font-size:15px;margin-bottom:24px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.7}
+    footer{text-align:center;padding:32px 24px;font-size:13px;color:#C4BFD6}
+    footer a{color:#6C5CE7;font-weight:700}
+    @media(max-width:600px){.section{padding:48px 20px}.section-warm,.section-purple,.section-green{margin:12px;border-radius:24px}}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Skill<span>Bloom</span> 🌱</div>
+    <a href="#quiz" class="nav-cta">Take the Quiz</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-emoji">👋</div>
+    <h1>Hey, you. Yes, <span class="warm">you.</span><br>You have a <span class="pop">hidden talent.</span></h1>
+    <p class="hero-p">Most people go through life thinking they're not good at anything special. <b>That's not true.</b> You just haven't found it yet. Let us help — it takes 2 minutes.</p>
+    <a href="#quiz" class="btn btn-primary">Discover My Talent 🌟</a>
+    <p class="hero-note">Free forever · No signup · Just honesty</p>
+    <div class="hero-faces" style="margin-top:32px">
+      <div class="hero-face" style="background:#FEF3C7">👩‍🍳</div>
+      <div class="hero-face" style="background:#EDE9FE">🧑‍🔧</div>
+      <div class="hero-face" style="background:#ECFDF5">👩‍🏫</div>
+      <div class="hero-face" style="background:#FEE2E2">💇‍♀️</div>
+      <div class="hero-face" style="background:#E0F2FE">👨‍💻</div>
+      <div class="hero-face" style="background:#FEF3C7">🎨</div>
+      <div class="hero-face" style="background:#F0EDFF">🎵</div>
+    </div>
+  </section>
+
+  <div class="section-warm">
+    <section class="section">
+      <span class="tag tag-warm">Real Life</span>
+      <h2>These People Didn't Know They Had a <span class="warm">Talent</span> Either</h2>
+      <p>Until someone — or something — showed them.</p>
+      <div class="stories">
+        <div class="story">
+          <div class="story-top"><div class="story-avatar" style="background:#FEF3C7">👩‍🍳</div><div><div class="story-name">Every Nanay's Adobo</div><div class="story-role">A story we all know</div></div></div>
+          <p>She cooked for her family every Sunday. One neighbor asked her to cook for a birthday. Then another. Now she earns <span class="hl">₱15,000/month</span> from her own kitchen. No culinary school. She just started.</p>
+        </div>
+        <div class="story">
+          <div class="story-top"><div class="story-avatar" style="background:#EDE9FE">🎨</div><div><div class="story-name">The Girl Who Doodles</div><div class="story-role">From notebook sketches to paid art</div></div></div>
+          <p>She drew in her notebooks all through school. Teachers told her to stop. She thought art was useless. Then she posted her drawings on Facebook. A café asked her to paint their wall. Now she does <span class="hl">murals, logos, and portraits</span> for money.</p>
+        </div>
+        <div class="story">
+          <div class="story-top"><div class="story-avatar" style="background:#ECFDF5">📱</div><div><div class="story-name">The Tito on TikTok</div><div class="story-role">55 years old, first time content creator</div></div></div>
+          <p>His nephew taught him how to use TikTok. He started posting funny Bisaya stories about life in Cebu. 3 months later: <span class="hl">50,000 followers</span>. He now earns from brand deals. He's 55. He started with zero experience.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="section-purple">
+    <section class="section">
+      <span class="tag">How It Works</span>
+      <h2>From <span class="pop">"I Can't"</span> to <span class="pop">"I Did"</span></h2>
+      <div class="steps">
+        <div class="step"><div class="step-icon" style="background:#EDE9FE">🎯</div><div><h3>Take a Friendly Quiz</h3><p>10 questions about your life — like chatting with a friend. No tests, no pressure. Just be yourself.</p></div></div>
+        <div class="step"><div class="step-icon" style="background:#FEF3C7">💡</div><div><h3>Get Your Personality Breakdown</h3><p>Not just one answer — we'll show you a full picture: your strengths, your personality type, and multiple paths you can take.</p></div></div>
+        <div class="step"><div class="step-icon" style="background:#ECFDF5">📋</div><div><h3>Choose Your Path</h3><p>We'll suggest 3 different directions you can go — with real earning potential. YOU choose which one excites you most.</p></div></div>
+        <div class="step"><div class="step-icon" style="background:#FEE2E2">🚀</div><div><h3>Start Earning</h3><p>Get a step-by-step guide and connect to Townik where people are already looking for your skill. No capital needed.</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" style="text-align:center">
+    <span class="tag tag-green">Is This For Me?</span>
+    <h2>If You've Ever Whispered Any of <span class="green">These...</span></h2>
+    <p style="text-align:center">Then yes. You're exactly who we built this for.</p>
+    <div class="who-grid">
+      <div class="who-card"><div class="who-emoji">🤷‍♀️</div><h3>"I'm not talented"</h3><p>You are. You just haven't found it yet. That's literally why we're here.</p></div>
+      <div class="who-card"><div class="who-emoji">🪹</div><h3>"I have no money"</h3><p>Your hands, your brain, your heart — that's your capital.</p></div>
+      <div class="who-card"><div class="who-emoji">🫣</div><h3>"What if I fail?"</h3><p>What if you fly? You'll never know from the ground.</p></div>
+      <div class="who-card"><div class="who-emoji">🎒</div><h3>"I didn't finish school"</h3><p>School is one path. Not the only one.</p></div>
+      <div class="who-card"><div class="who-emoji">👩‍👧‍👦</div><h3>"I'm stuck at home"</h3><p>Home is your HQ. Build from where you are.</p></div>
+      <div class="who-card"><div class="who-emoji">⏰</div><h3>"It's too late"</h3><p>The best time is now. Age is never the limit.</p></div>
+    </div>
+  </section>
+
+  <div class="section-purple" id="quiz">
+    <section class="section" style="padding-top:48px;padding-bottom:48px">
+      <div class="quiz-wrap">
+        <div id="quiz-area">
+          <h2>Let's Find Your Talent 🌱</h2>
+          <p>Be honest. There's no wrong answer. This is just about you.</p>
+          <div class="q-progress" id="q-progress"></div>
+          <div class="q-label" id="q-label"></div>
+          <div class="q-text" id="q-text"></div>
+          <div class="q-opts" id="q-opts"></div>
+          <button class="q-back" id="q-back" onclick="goBack()">← Go back</button>
+        </div>
+        <div class="result" id="result-area"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="bottom">
+    <div style="font-size:48px;margin-bottom:16px">🌻</div>
+    <h2>The World Needs What Only <span style="color:#6C5CE7">You</span> Can Give.</h2>
+    <p>Somewhere out there, someone needs exactly what you're good at. They're waiting for you.</p>
+    <a href="#quiz" class="btn btn-warm">Find My Talent 🌟</a>
+  </section>
+
+  <footer>
+    <p>SkillBloom 🌱 — A project by <a href="https://townik.com" target="_blank">Townik</a> · Made with love in Cebu 🇵🇭</p>
+  </footer>
+
+<script>
+// ═══════════════════════════════════════
+// QUIZ ENGINE — 10 questions, trait-based
+// ═══════════════════════════════════════
+
+// Traits: each answer adds points to multiple traits
+// creative, nurturing, analytical, social, physical, entrepreneurial, digital, leadership, artistic, practical
+const Q = [
+  {
+    label: "1 of 10 — Your natural energy",
+    q: "When you walk into a messy room, your first instinct is to...",
+    opts: [
+      { e: "🧹", t: "Start organizing — I can't help it", s: { practical: 3, nurturing: 1 } },
+      { e: "🎨", t: "Reimagine the space — I see what it COULD be", s: { creative: 3, artistic: 2 } },
+      { e: "📋", t: "Make a plan — what to keep, what to toss", s: { analytical: 3, leadership: 1 } },
+      { e: "🤷", t: "Honestly? I don't notice the mess", s: { digital: 1, social: 2 } },
+    ]
+  },
+  {
+    label: "2 of 10 — What fills your cup",
+    q: "After a long, tiring day — what recharges you?",
+    opts: [
+      { e: "🍳", t: "Cooking or baking something comforting", s: { creative: 2, nurturing: 2, practical: 1 } },
+      { e: "📱", t: "Scrolling social media, watching videos", s: { digital: 3, creative: 1 } },
+      { e: "🗣️", t: "Calling or visiting someone — I need people", s: { social: 3, nurturing: 1 } },
+      { e: "🎧", t: "Being alone — music, drawing, writing, thinking", s: { artistic: 3, creative: 2 } },
+      { e: "🏃", t: "Moving my body — walking, exercising, doing something physical", s: { physical: 3, practical: 1 } },
+    ]
+  },
+  {
+    label: "3 of 10 — What people see in you",
+    q: "Your friends always come to you when they need...",
+    opts: [
+      { e: "💡", t: "Ideas — \"What should I do?\"", s: { creative: 2, leadership: 2, analytical: 1 } },
+      { e: "🤗", t: "Comfort — \"I just need to talk to someone\"", s: { nurturing: 3, social: 2 } },
+      { e: "🔧", t: "Things fixed — broken phone, leaky pipe, anything", s: { practical: 3, analytical: 1 } },
+      { e: "🎭", t: "Fun — \"Let's do something! You always know what to do\"", s: { social: 3, creative: 1, entrepreneurial: 1 } },
+      { e: "📊", t: "Organization — \"Can you help me plan this?\"", s: { analytical: 3, leadership: 2 } },
+    ]
+  },
+  {
+    label: "4 of 10 — Your hidden pride",
+    q: "What secretly makes you proud — even if you never say it?",
+    opts: [
+      { e: "😋", t: "When someone loves something I made (food, art, craft)", s: { creative: 3, artistic: 1, nurturing: 1 } },
+      { e: "🥹", t: "When someone says I changed their day or their life", s: { nurturing: 3, leadership: 1 } },
+      { e: "🔓", t: "When I solve something nobody else could figure out", s: { analytical: 3, practical: 2 } },
+      { e: "📈", t: "When I earn money through my own hustle", s: { entrepreneurial: 3, digital: 1 } },
+      { e: "🎤", t: "When I'm the center of attention and people are entertained", s: { social: 2, artistic: 2, creative: 1 } },
+    ]
+  },
+  {
+    label: "5 of 10 — Dream a little",
+    q: "Close your eyes. If anything was possible, you'd spend your days...",
+    opts: [
+      { e: "🏠", t: "Running my own little business — something small but mine", s: { entrepreneurial: 3, creative: 1, practical: 1 } },
+      { e: "🎬", t: "Creating content — videos, music, art, writing", s: { artistic: 3, digital: 2, creative: 2 } },
+      { e: "👩‍🏫", t: "Teaching, mentoring, or helping people grow", s: { nurturing: 2, leadership: 2, social: 1 } },
+      { e: "💻", t: "Working online from anywhere in the world", s: { digital: 3, analytical: 1, entrepreneurial: 1 } },
+      { e: "🤲", t: "Taking care of people — kids, elderly, animals, nature", s: { nurturing: 3, practical: 1 } },
+      { e: "🌍", t: "Leading something bigger — a community, a movement", s: { leadership: 3, social: 2, entrepreneurial: 1 } },
+    ]
+  },
+  {
+    label: "6 of 10 — How you learn",
+    q: "When you need to learn something new, you usually...",
+    opts: [
+      { e: "🎥", t: "Watch a YouTube video and follow along", s: { digital: 2, practical: 1 } },
+      { e: "👀", t: "Watch someone do it, then try it myself", s: { practical: 2, creative: 1 } },
+      { e: "📖", t: "Read about it or research it thoroughly first", s: { analytical: 3 } },
+      { e: "🤸", t: "Just jump in and figure it out as I go", s: { entrepreneurial: 2, creative: 1, physical: 1 } },
+      { e: "👥", t: "Ask someone to teach me — I learn best from people", s: { social: 2, nurturing: 1 } },
+    ]
+  },
+  {
+    label: "7 of 10 — Your personality",
+    q: "In a group, you're usually the one who...",
+    opts: [
+      { e: "🎙️", t: "Leads the conversation — I'm loud and proud", s: { leadership: 3, social: 2 } },
+      { e: "🧠", t: "Comes up with the plan — someone has to think", s: { analytical: 2, leadership: 1 } },
+      { e: "🎨", t: "Adds the creative touch — \"Let me make it look nice\"", s: { artistic: 3, creative: 2 } },
+      { e: "💪", t: "Does the work — less talking, more doing", s: { practical: 3, physical: 1 } },
+      { e: "❤️", t: "Makes sure everyone's okay — \"Are you hungry? Are you fine?\"", s: { nurturing: 3, social: 1 } },
+    ]
+  },
+  {
+    label: "8 of 10 — Money talk",
+    q: "If you had to earn ₱1,000 TODAY with no preparation, you'd...",
+    opts: [
+      { e: "🍱", t: "Cook food and sell it in my neighborhood", s: { creative: 1, entrepreneurial: 2, practical: 1 } },
+      { e: "📦", t: "Offer to run errands, clean, or do physical work", s: { practical: 3, physical: 2 } },
+      { e: "📱", t: "Sell something online — I know how to hustle digitally", s: { digital: 3, entrepreneurial: 2 } },
+      { e: "👶", t: "Babysit, tutor, or offer caregiving services", s: { nurturing: 3, social: 1 } },
+      { e: "✂️", t: "Offer beauty, hair, or grooming services", s: { artistic: 2, creative: 2, social: 1 } },
+      { e: "🎨", t: "Create something and sell it — art, crafts, designs", s: { artistic: 3, creative: 2, entrepreneurial: 1 } },
+    ]
+  },
+  {
+    label: "9 of 10 — What drains you",
+    q: "Which of these would you HATE doing all day?",
+    opts: [
+      { e: "📊", t: "Sitting at a desk doing math or paperwork", s: { creative: 1, artistic: 1, physical: 1 } },
+      { e: "🗣️", t: "Talking to strangers nonstop", s: { analytical: 1, artistic: 1, practical: 1 } },
+      { e: "🧹", t: "Repetitive physical work — same thing over and over", s: { creative: 2, digital: 1, leadership: 1 } },
+      { e: "🤐", t: "Working alone in silence all day", s: { social: 2, nurturing: 1, leadership: 1 } },
+      { e: "📱", t: "Staring at a screen all day", s: { physical: 2, practical: 1, nurturing: 1 } },
+    ]
+  },
+  {
+    label: "10 of 10 — The real one",
+    q: "Last question. Be 100% honest. What do you WISH you could do?",
+    opts: [
+      { e: "🏪", t: "Have my own business — even a small one", s: { entrepreneurial: 3, leadership: 1 } },
+      { e: "🎵", t: "Create something the world can see or hear", s: { artistic: 3, creative: 2 } },
+      { e: "🌱", t: "Help people discover their potential", s: { nurturing: 2, leadership: 2, social: 1 } },
+      { e: "💰", t: "Just earn enough to support my family with dignity", s: { practical: 2, entrepreneurial: 1, nurturing: 1 } },
+      { e: "✈️", t: "Work from anywhere — freedom is everything", s: { digital: 3, entrepreneurial: 1 } },
+      { e: "🏆", t: "Be known for being really, really good at something", s: { creative: 1, artistic: 1, analytical: 1, leadership: 1 } },
+    ]
+  },
+];
+
+// Personality profiles — each maps to top 2 traits
+const profiles = {
+  "creative+artistic": {
+    icon: "🎨", name: "The Creator",
+    msg: "You see the world differently. Where others see ordinary, you see possibilities. Your creativity isn't a hobby — it's your superpower. People will pay for the way you see and make things.",
+    quote: "\"Ang binuhat sa kamot ug kasingkasing, walay kapareha.\"",
+    paths: [
+      { icon: "🖌️", name: "Artist / Designer", desc: "Murals, logos, portraits, digital art — businesses need visuals everywhere", earn: "₱500-₱5,000 per project" },
+      { icon: "📸", name: "Content Creator", desc: "Reels, TikTok, YouTube — your eye for beauty translates to camera", earn: "₱3,000-₱20,000/month with audience" },
+      { icon: "🎭", name: "Craft Maker", desc: "Handmade jewelry, decor, clothes — sell on Shopee, Etsy, bazaars", earn: "₱5,000-₱15,000/month" },
+    ],
+    steps: ["Create 10 pieces of your best work — your portfolio", "Post consistently on social media (pick ONE platform)", "Offer your first 3 projects at a discount to build reviews", "Price based on value, not time — your vision is unique", "Connect to Townik for local creative service requests"]
+  },
+  "creative+entrepreneurial": {
+    icon: "🚀", name: "The Innovator",
+    msg: "You don't just have ideas — you have IDEAS. The kind that keep you up at night. You see opportunities everywhere. The world needs more people like you who create solutions.",
+    quote: "\"Ang negosyante dili naghulat og opportunity — naghimo siya.\"",
+    paths: [
+      { icon: "🏪", name: "Home-Based Business", desc: "Food, crafts, services — start from your kitchen or living room", earn: "₱10,000-₱30,000/month" },
+      { icon: "📱", name: "Online Seller", desc: "Find products, create a brand, sell on Facebook/Shopee/TikTok", earn: "₱5,000-₱50,000/month" },
+      { icon: "💡", name: "Service Business", desc: "Cleaning crew, catering, events — hire people, manage the business", earn: "₱15,000-₱50,000/month" },
+    ],
+    steps: ["Pick ONE idea — not three, not five, ONE", "Test it this week with ₱0 investment (just your time)", "Get 5 paying customers before you invest any money", "Reinvest your first earnings into growing", "Join Townik to offer services while building your business"]
+  },
+  "nurturing+social": {
+    icon: "🤗", name: "The Heart",
+    msg: "People feel safe around you. That's not common — that's extraordinary. Your warmth, patience, and care are exactly what families, kids, and communities need.",
+    quote: "\"Ang tawo nga makapakalma sa uban, mahal kaayo ang bili.\"",
+    paths: [
+      { icon: "👶", name: "Childcare & Babysitting", desc: "Parents desperately need trustworthy caregivers for their kids", earn: "₱300-₱800 per day" },
+      { icon: "👵", name: "Elder Care", desc: "Families need compassionate people to care for lola and lolo", earn: "₱400-₱1,000 per day" },
+      { icon: "🧘", name: "Wellness & Support", desc: "Counseling aide, yoga instructor, community organizer", earn: "₱200-₱500 per session" },
+    ],
+    steps: ["Start with someone in your community who needs care", "Get first aid certified (free courses online)", "Ask 3 families for written recommendations", "Set fair rates — your care has real value", "Join Townik — families search for caregivers every day"]
+  },
+  "nurturing+leadership": {
+    icon: "🌱", name: "The Mentor",
+    msg: "You see potential in people that they can't see in themselves. You don't just help — you transform. Teaching, guiding, coaching — that's your calling.",
+    quote: "\"Ang labing dako nga regalo, ang pagtuo sa tawo nga wala nagtuo sa iyang kaugalingon.\"",
+    paths: [
+      { icon: "📖", name: "Tutoring & Teaching", desc: "Help kids learn, coach students, teach skills", earn: "₱200-₱500 per hour" },
+      { icon: "🎯", name: "Life Coach / Mentor", desc: "Guide people through decisions, careers, life changes", earn: "₱300-₱1,000 per session" },
+      { icon: "📢", name: "Community Leader", desc: "Start workshops, support groups, youth programs", earn: "Impact + sponsorship opportunities" },
+    ],
+    steps: ["Help ONE person achieve ONE goal — that's your first success story", "Document the journey (before and after)", "Share it on social media — your story inspires others", "Offer group sessions to reach more people", "Join Townik as a tutor or mentor"]
+  },
+  "practical+physical": {
+    icon: "💪", name: "The Doer",
+    msg: "While others talk, you ACT. Your reliability and physical skill are what keep the world running. Every house, every office, every neighborhood needs someone like you.",
+    quote: "\"Ang tawo nga dili mahadlok magtrabaho, dili gyud magutom.\"",
+    paths: [
+      { icon: "🧹", name: "Cleaning & Home Services", desc: "Deep cleaning, organizing, laundry — always in demand", earn: "₱500-₱2,000 per session" },
+      { icon: "🔧", name: "Handyman & Repair", desc: "Fix plumbing, electrical, carpentry — every home needs you", earn: "₱300-₱1,500 per job" },
+      { icon: "📦", name: "Errands & Delivery", desc: "Groceries, medicine, documents — people pay for convenience", earn: "₱300-₱800 per day" },
+    ],
+    steps: ["Pick the service you're most confident in", "Do 5 jobs for free — take before/after photos", "Post your work on Facebook community groups", "Be EARLY and RELIABLE — that's your brand", "Join Townik — service requests come in every day"]
+  },
+  "digital+entrepreneurial": {
+    icon: "💻", name: "The Digital Native",
+    msg: "You live online and that's not a weakness — it's your biggest asset. While others struggle with tech, you navigate it naturally. The digital economy is yours to own.",
+    quote: "\"Ang future, digital. Ug naa na ka didto.\"",
+    paths: [
+      { icon: "📱", name: "Social Media Manager", desc: "Run Facebook/Instagram for local businesses", earn: "₱3,000-₱10,000 per client/month" },
+      { icon: "🛒", name: "Online Seller / Reseller", desc: "Find products, create listings, sell on Shopee/FB", earn: "₱5,000-₱30,000/month" },
+      { icon: "🎥", name: "Content Creator / Freelancer", desc: "Video editing, graphics, writing — work from anywhere", earn: "₱5,000-₱50,000/month" },
+    ],
+    steps: ["Pick ONE skill to master first (not everything)", "Create something every day for 30 days", "Offer your first 3 clients a free trial", "Build a portfolio of your best work", "Join Townik for local digital service requests"]
+  },
+  "analytical+leadership": {
+    icon: "🧠", name: "The Strategist",
+    msg: "You think before you act — and that's a strength. You see patterns, make plans, and solve problems. Leaders and businesses need your brain.",
+    quote: "\"Ang maayong plano, katunga na sa kadaugan.\"",
+    paths: [
+      { icon: "📊", name: "Business Organizer / Admin", desc: "Help businesses with planning, bookkeeping, systems", earn: "₱5,000-₱15,000/month" },
+      { icon: "📐", name: "Tutoring & Academic Help", desc: "Math, science, test prep — your analytical mind is needed", earn: "₱200-₱500 per hour" },
+      { icon: "💼", name: "Freelance Consultant", desc: "Advise small businesses on operations and growth", earn: "₱5,000-₱20,000/month" },
+    ],
+    steps: ["Identify what type of problems you solve best", "Help one business or person organize their chaos", "Document the results — before and after", "Build a simple service offering", "Join Townik for professional service requests"]
+  },
+  "social+entrepreneurial": {
+    icon: "🌟", name: "The Connector",
+    msg: "You know everyone and everyone knows you. Your network IS your net worth. You can build a business on relationships alone — because people trust you.",
+    quote: "\"Ang koneksyon, mas kusog pa sa kwarta.\"",
+    paths: [
+      { icon: "🎉", name: "Events & Coordination", desc: "Parties, weddings, community events — you're the natural organizer", earn: "₱3,000-₱15,000 per event" },
+      { icon: "🤝", name: "Sales & Marketing", desc: "Sell anything — you have the charm and the network", earn: "₱5,000-₱30,000/month" },
+      { icon: "📣", name: "Influencer / Ambassador", desc: "Promote local businesses through your social presence", earn: "₱2,000-₱20,000/month" },
+    ],
+    steps: ["Pick an industry that excites you (food? beauty? events?)", "Start connecting people — be the bridge", "Build your reputation as THE person who makes things happen", "Offer to promote local businesses you believe in", "Join Townik — your social skills are needed everywhere"]
+  },
+};
+
+// Default fallback
+const defaultProfile = {
+  icon: "🌈", name: "The Multi-Talent",
+  msg: "You don't fit in one box — and that's beautiful. You have a mix of strengths that makes you uniquely versatile. The key is picking ONE thing to start with.",
+  quote: "\"Ang tawo nga daghan kahibalo, daghan pud og agianan.\"",
+  paths: [
+    { icon: "🏠", name: "Home Services", desc: "Cleaning, cooking, organizing — start today with zero capital", earn: "₱500-₱2,000 per day" },
+    { icon: "📱", name: "Online Hustle", desc: "Selling, content, freelancing — use your phone to earn", earn: "₱3,000-₱20,000/month" },
+    { icon: "🤲", name: "People Services", desc: "Caregiving, tutoring, events — your people skills are valuable", earn: "₱300-₱1,000 per day" },
+  ],
+  steps: ["Pick the ONE thing that excites you most from the options above", "Try it this week — even just once", "Ask for feedback from whoever you helped", "If it felt right, do it again. If not, try the next one", "Join Townik to start earning while you explore"]
+};
+
+let cur = 0, ans = [];
+const traits = {};
+
+function render() {
+  const q = Q[cur];
+  document.getElementById('q-label').textContent = q.label;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-opts').innerHTML = q.opts.map((o, i) =>
+    `<button class="q-opt" onclick="pick(${i})"><span class="emoji">${o.e}</span>${o.t}</button>`
+  ).join('');
+  document.getElementById('q-progress').innerHTML = Q.map((_, i) =>
+    `<div class="q-dot ${i < cur ? 'done' : i === cur ? 'now' : 'todo'}" style="width:${i === cur ? 28 : 12}px"></div>`
+  ).join('');
+  document.getElementById('q-back').style.display = cur > 0 ? 'block' : 'none';
+}
+
+function pick(i) {
+  const scores = Q[cur].opts[i].s;
+  ans[cur] = scores;
+  // Add scores to traits
+  Object.entries(scores).forEach(([k, v]) => { traits[k] = (traits[k] || 0) + v; });
+  document.querySelectorAll('.q-opt').forEach((el, j) => el.classList.toggle('picked', j === i));
+  setTimeout(() => { if (cur < Q.length - 1) { cur++; render(); } else showResult(); }, 500);
+}
+
+function goBack() {
+  if (cur > 0) {
+    // Remove previous scores
+    if (ans[cur]) {
+      Object.entries(ans[cur]).forEach(([k, v]) => { traits[k] = Math.max(0, (traits[k] || 0) - v); });
+    }
+    cur--;
+    render();
+  }
+}
+
+function showResult() {
+  // Sort traits
+  const sorted = Object.entries(traits).sort((a, b) => b[1] - a[1]);
+  const top1 = sorted[0] ? sorted[0][0] : "creative";
+  const top2 = sorted[1] ? sorted[1][0] : "practical";
+  const totalPts = sorted.reduce((s, [, v]) => s + v, 0) || 1;
+
+  // Find matching profile
+  const key1 = `${top1}+${top2}`;
+  const key2 = `${top2}+${top1}`;
+  const profile = profiles[key1] || profiles[key2] || defaultProfile;
+
+  // Top 5 traits for display
+  const topTraits = sorted.slice(0, 5);
+  const traitLabels = {
+    creative: "Creative", nurturing: "Caring", analytical: "Analytical", social: "Social",
+    physical: "Physical", entrepreneurial: "Entrepreneurial", digital: "Digital",
+    leadership: "Leader", artistic: "Artistic", practical: "Practical"
+  };
+  const traitColors = {
+    creative: "#A855F7", nurturing: "#EC4899", analytical: "#3B82F6", social: "#F59E0B",
+    physical: "#EF4444", entrepreneurial: "#10B981", digital: "#6366F1",
+    leadership: "#8B5CF6", artistic: "#F97316", practical: "#059669"
+  };
+
+  document.getElementById('quiz-area').style.display = 'none';
+  const el = document.getElementById('result-area');
+  el.innerHTML = `
+    <div class="result-badge">🎉 Quiz Complete!</div>
+    <div class="result-icon">${profile.icon}</div>
+    <div class="r-label">You Are</div>
+    <div class="result-skill">${profile.name}</div>
+    <p class="result-msg">${profile.msg}</p>
+
+    <div class="personality">
+      <h4>Your Personality Breakdown</h4>
+      ${topTraits.map(([k, v]) => {
+        const pct = Math.round((v / totalPts) * 100);
+        const color = traitColors[k] || "#6C5CE7";
+        return `<div class="trait">
+          <span class="trait-name">${traitLabels[k] || k}</span>
+          <div class="trait-bar"><div class="trait-fill" style="width:${pct}%;background:${color}"></div></div>
+          <span class="trait-pct" style="color:${color}">${pct}%</span>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="result-quote">${profile.quote}</div>
+
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:16px">3 Paths You Can Take:</h3>
+    <div class="paths">
+      ${profile.paths.map(p => `
+        <div class="path">
+          <div class="path-icon">${p.icon}</div>
+          <div>
+            <h4>${p.name}</h4>
+            <p>${p.desc}</p>
+            <div class="earn">${p.earn}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <h3 style="font-size:15px;font-weight:800;margin:24px 0 12px">Your First 5 Steps:</h3>
+    <ul class="result-steps">
+      ${profile.steps.map((s, i) => `<li><span class="num">${i + 1}</span>${s}</li>`).join('')}
+    </ul>
+
+    <a href="https://app.townik.com/become-pro" class="btn btn-primary" style="font-size:15px;padding:14px 32px">Start Earning on Townik 🚀</a>
+    <p style="font-size:12px;color:#B8B3C8;margin-top:10px">Free. No capital needed. Just you.</p>
+
+    <div class="share-box" style="margin-top:24px">
+      <p>Share your result and inspire someone else:</p>
+      <div class="share-btns">
+        <button class="share-btn" style="background:#1877F2" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank')">Facebook</button>
+        <button class="share-btn" style="background:#25D366" onclick="window.open('https://wa.me/?text='+encodeURIComponent('I just discovered my hidden talent! I\\'m ${profile.name}. Take the quiz: '+location.href),'_blank')">WhatsApp</button>
+        <button class="share-btn" style="background:#6C5CE7" onclick="navigator.clipboard.writeText(location.href);this.textContent='Copied!'">Copy Link</button>
+      </div>
+    </div>
+
+    <button onclick="retake()" class="retake">↻ Retake Quiz</button>
+  `;
+  el.classList.add('show');
+
+  // Animate trait bars after render
+  setTimeout(() => {
+    document.querySelectorAll('.trait-fill').forEach(bar => {
+      bar.style.width = bar.style.width; // trigger reflow
+    });
+  }, 100);
+}
+
+function retake() {
+  cur = 0; ans = [];
+  Object.keys(traits).forEach(k => delete traits[k]);
+  document.getElementById('result-area').classList.remove('show');
+  document.getElementById('result-area').innerHTML = '';
+  document.getElementById('quiz-area').style.display = 'block';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
